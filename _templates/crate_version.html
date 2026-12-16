@@ -19,6 +19,10 @@
         <code id="install-cmd">bulker activate {{ crate.namespace }}/{{ crate.name }}:{{ tag_name }}</code>
         <button class="copy-btn" onclick="copyInstall()">Copy</button>
     </div>
+    <p class="ai-line">
+        <button class="copy-btn" data-prompt="Read https://bulker.io/SKILL.md, then use the bulker crate {{ crate.namespace }}/{{ crate.name }}:{{ tag_name }} to run command-line tools for me. Its commands are listed in https://hub.bulker.io/{{ tag.path }}" onclick="copyAiPrompt(this)">Copy AI prompt</button>
+        Paste it into an AI agent to have it use this crate. <a href="https://bulker.io/getting-started/use-with-ai/">Learn more</a>
+    </p>
 </section>
 
 {% if crate.tags | length > 1 %}

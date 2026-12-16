@@ -231,6 +231,14 @@ footer a:hover { color: #ffffff; }
 }
 .copy-btn:hover { background: var(--border); }
 
+/* AI prompt: box on the home page, button on crate pages */
+.ai-section { max-width: 800px; margin: 0 auto 2.5rem; }
+.ai-section p { font-size: 0.95rem; margin-bottom: 0.5rem; }
+.ai-section code { font-size: 0.85rem; }
+.ai-line { font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.6rem; }
+.ai-line .copy-btn { margin-right: 0.4rem; }
+.ai-section a, .ai-line a { color: var(--accent); }
+
 /* Tags */
 .tags-section { margin-bottom: 1.5rem; }
 .tag-list { display: flex; flex-direction: column; gap: 0.3rem; }

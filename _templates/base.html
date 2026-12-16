@@ -29,6 +29,15 @@
             {{ stats.total_manifests }} manifests across {{ stats.total_namespaces }} namespaces
         </p>
     </footer>
+    <script>
+    function copyAiPrompt(btn) {
+        var label = btn.textContent;
+        navigator.clipboard.writeText(btn.dataset.prompt).then(function() {
+            btn.textContent = 'Copied!';
+            setTimeout(function() { btn.textContent = label; }, 2000);
+        });
+    }
+    </script>
     {% block scripts %}{% endblock %}
 </body>
 </html>

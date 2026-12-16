@@ -19,6 +19,15 @@
     <div id="search-results" class="search-results" style="display:none;"></div>
 </section>
 
+{% set ai_prompt = "Read https://bulker.io/SKILL.md, then use bulker to run the command-line tools I need in containers, without installing them. Look for a crate on hub.bulker.io first, and write a manifest if none fits." %}
+<section class="ai-section">
+    <p><strong>Using an AI agent?</strong> Paste this into it. See <a href="https://bulker.io/getting-started/use-with-ai/">Use bulker with AI agents</a>.</p>
+    <div class="install-box">
+        <code>{{ ai_prompt }}</code>
+        <button class="copy-btn" data-prompt="{{ ai_prompt }}" onclick="copyAiPrompt(this)">Copy</button>
+    </div>
+</section>
+
 {% for ns_name, ns_data in namespaces | dictsort %}
 <section class="namespace-section">
     <h2><a href="/{{ ns_name }}/">{{ ns_name }}</a></h2>
