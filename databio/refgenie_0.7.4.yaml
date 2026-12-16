@@ -22,7 +22,6 @@ manifest:
     docker_image: quay.io/biocontainers/mashmap:2.0--h9dd4a16_2
   - command: pigz
     docker_image: nsheff/pigz
-    docker_command: pigz
     docker_args: -i
   - command: salmon
     docker_image: combinelab/salmon:1.0.0

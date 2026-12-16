@@ -10,7 +10,6 @@ manifest:
     docker_image: quay.io/cumulus/cellranger-atac:2.1.0
   - command: duc
     docker_image: databio/duc:1.4.6-lmdb
-    docker_command: duc
     docker_args: -it
   - command: jq
     docker_image: linuxserver/yq
@@ -18,7 +17,6 @@ manifest:
     docker_args: -i
   - command: R
     docker_image: bioconductor/bioconductor_docker:RELEASE_3_23
-    docker_command: R
     docker_args: -it
     description: You should add --volume=${HOME}/R/4.6:/usr/local/lib/R/host-site-library
       to tool_args
@@ -50,7 +48,6 @@ manifest:
     docker_args: -it
   - command: Rscript
     docker_image: bioconductor/bioconductor_docker:RELEASE_3_23
-    docker_command: Rscript
     docker_args: -it
   - command: Rscript3.6
     docker_image: bioconductor/bioconductor_docker:RELEASE_3_10
@@ -69,7 +66,6 @@ manifest:
     docker_args: -it
   - command: stork
     docker_image: databio/stork
-    docker_command: stork
   - command: xq
     docker_image: linuxserver/yq
     entrypoint: xq

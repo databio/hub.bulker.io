@@ -4,4 +4,3 @@ manifest:
   commands:
   - command: vep
     docker_image: quay.io/biocontainers/ensembl-vep:94.5--pl526ha4d7672_0
-    docker_command: vep

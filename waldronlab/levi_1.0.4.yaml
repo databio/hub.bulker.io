@@ -4,7 +4,6 @@ manifest:
   commands:
   - command: bundle
     docker_image: nsheff/jekyll
-    docker_command: bundle
     docker_args: -p 4000:4000
   - command: emacs
     docker_image: silex/emacs:master-alpine
@@ -16,7 +15,6 @@ manifest:
     docker_image: google/cloud-sdk
   - command: jekyll
     docker_image: nsheff/jekyll
-    docker_command: jekyll
   - command: pdftk
     docker_image: mnuessler/pdftk
     docker_args: -v $(pwd):/work

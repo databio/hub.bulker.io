@@ -1,0 +1,28 @@
+manifest:
+  name: waldronlab/bioconductor
+  version: 3.23.1
+  commands:
+  - command: R
+    docker_image: bioconductor/bioconductor_docker:RELEASE_3_23
+    docker_args: "-it"
+  - command: Rdev
+    docker_image: bioconductor/bioconductor_docker:devel
+    entrypoint: R
+    docker_args: "-it"
+  - command: Rscript
+    docker_image: bioconductor/bioconductor_docker:RELEASE_3_23
+    docker_args: "-it"
+  - command: Rscriptdev
+    docker_image: bioconductor/bioconductor_docker:devel
+    entrypoint: Rscript
+    docker_args: "-it"
+  - command: rstudioserver
+    docker_image: bioconductor/bioconductor_docker:RELEASE_3_23
+    entrypoint: /init
+    no_user: True
+    no_network: True
+  - command: rstudioserver-dev
+    docker_image: bioconductor/bioconductor_docker:devel
+    entrypoint: /init
+    no_user: True
+    no_network: True

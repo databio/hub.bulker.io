@@ -5,4 +5,3 @@ manifest:
   - command: geofetch
     docker_image: nsheff/geofetch    
     docker_args: "-i"
-    docker_command: geofetch
