@@ -11,6 +11,7 @@ Exit code 0 = all valid, exit code 1 = errors found.
 
 import json
 import re
+import shlex
 import sys
 import urllib.error
 import urllib.request
@@ -153,6 +154,20 @@ def validate_structure(filepath: Path) -> ValidationResult:
             # Tag check
             elif ":" not in img:
                 result.warn(f"Command '{cmd_name}': image '{img}' has no explicit tag (will use :latest)")
+
+        # entrypoint -- a program plus optional fixed arguments, with shell quoting
+        entrypoint = cmd.get("entrypoint")
+        if entrypoint is not None:
+            if not isinstance(entrypoint, str):
+                result.error(f"Command '{cmd_name}': 'entrypoint' must be a string, got {type(entrypoint).__name__}")
+            else:
+                try:
+                    words = shlex.split(entrypoint)
+                except ValueError as e:
+                    result.error(f"Command '{cmd_name}': cannot parse entrypoint '{entrypoint}': {e}")
+                else:
+                    if not words or not words[0]:
+                        result.error(f"Command '{cmd_name}': 'entrypoint' is blank")
 
         # Optional string fields
         for field in ("docker_command", "docker_args", "description"):
